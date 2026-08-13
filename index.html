@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>草太くんのPCスタートガイド</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    background: #f7f9fc;
+    color: #2b3a4a;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 80px; }
+
+  /* ヒーロー */
+  .hero {
+    background: linear-gradient(135deg, #2f80ed, #56ccf2);
+    color: #fff;
+    border-radius: 20px;
+    padding: 40px 28px;
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .hero .emoji { font-size: 56px; display: block; margin-bottom: 8px; }
+  .hero h1 { font-size: 28px; font-weight: 900; word-break: keep-all; letter-spacing: 0.02em; }
+  .hero p { margin-top: 10px; font-size: 15px; opacity: 0.95; }
+
+  /* セクション共通 */
+  section { margin-bottom: 40px; }
+  .sec-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .sec-num {
+    flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900; color: #fff;
+  }
+  .sec-head h2 { font-size: 21px; font-weight: 900; word-break: keep-all; }
+  .sec-head .sub { font-size: 13px; color: #7a8a99; font-weight: 400; }
+
+  .c-blue   { background: #2f80ed; }
+  .c-green  { background: #27ae60; }
+  .c-orange { background: #f2994a; }
+  .c-purple { background: #9b51e0; }
+  .c-red    { background: #eb5757; }
+  .c-teal   { background: #1abc9c; }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(43, 58, 74, 0.06);
+    margin-bottom: 12px;
+  }
+
+  /* チェックリスト */
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef2f6;
+    cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    margin-top: 4px;
+    accent-color: #27ae60;
+    cursor: pointer;
+  }
+  .check-item .t { font-weight: 700; font-size: 16px; }
+  .check-item .d { font-size: 13.5px; color: #66788a; margin-top: 2px; }
+  .check-item.done .t { text-decoration: line-through; color: #a9b6c2; }
+
+  /* AIツールカード */
+  .tool-card { border-left: 6px solid #ddd; }
+  .tool-card.best { border-left-color: #27ae60; }
+  .tool-card.good { border-left-color: #2f80ed; }
+  .tool-card.wait { border-left-color: #bdbdbd; }
+  .tool-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tool-head .name { font-size: 18px; font-weight: 900; }
+  .badge {
+    font-size: 12px; font-weight: 700; color: #fff;
+    padding: 2px 10px; border-radius: 999px;
+  }
+  .b-green { background: #27ae60; }
+  .b-blue  { background: #2f80ed; }
+  .b-gray  { background: #a9b6c2; }
+  .tool-card p { font-size: 14px; margin-top: 8px; color: #4a5a6a; }
+  .tool-card .age { font-size: 12.5px; color: #eb5757; font-weight: 700; margin-top: 6px; }
+
+  /* プロンプト例 */
+  .prompt-box {
+    background: #f0f5fb;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 10px;
+    position: relative;
+  }
+  .prompt-box .label { font-size: 13px; font-weight: 900; color: #2f80ed; margin-bottom: 6px; }
+  .prompt-box .text { font-size: 14px; color: #2b3a4a; }
+  .copy-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background: #2f80ed; color: #fff;
+    border: none; border-radius: 8px;
+    padding: 7px 18px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .copy-btn:active { transform: scale(0.97); }
+  .copy-btn.copied { background: #27ae60; }
+
+  /* 安全ルール */
+  .rule {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0;
+  }
+  .rule .icon { font-size: 24px; flex-shrink: 0; }
+  .rule .t { font-weight: 700; font-size: 15.5px; }
+  .rule .d { font-size: 13.5px; color: #66788a; }
+
+  /* 買い物 */
+  .buy-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eef2f6; }
+  .buy-item:last-child { border-bottom: none; }
+  .buy-item .icon { font-size: 26px; flex-shrink: 0; }
+  .buy-item .t { font-weight: 700; font-size: 15.5px; }
+  .buy-item .price { color: #f2994a; font-weight: 900; font-size: 14px; }
+  .buy-item .d { font-size: 13.5px; color: #66788a; }
+  .no-buy { background: #fff8f0; }
+  .no-buy .t { color: #b0570f; }
+
+  /* リンクリスト */
+  .site-link {
+    display: block;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(43, 58, 74, 0.06);
+    text-decoration: none;
+    color: #2b3a4a;
+  }
+  .site-link .n { font-weight: 900; color: #2f80ed; font-size: 15.5px; }
+  .site-link .d { font-size: 13px; color: #66788a; }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 48px;
+    padding: 24px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(43, 58, 74, 0.06);
+  }
+  .footer-note .big { font-size: 18px; font-weight: 900; }
+  .footer-note .small { font-size: 13.5px; color: #66788a; margin-top: 6px; }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 22px; }
+    .sec-head h2 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="emoji">🖥️</span>
+    <h1>草太くんの<wbr>PCスタートガイド</h1>
+    <p>目標：AIを英語の勉強に使いこなせるようになる！</p>
+  </div>
+
+  <!-- STEP 1 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num c-blue">1</div>
+      <div>
+        <h2>最初の日にやること</h2>
+        <div class="sub">終わったらチェックを入れよう（自動で保存されます）</div>
+      </div>
+    </div>
+    <div class="card" id="checklist">
+      <label class="check-item">
+        <input type="checkbox" data-key="c1">
+        <div>
+          <div class="t">Windows Update を最後まで終わらせる</div>
+          <div class="d">設定 → Windows Update →「更新プログラムのチェック」。時間がかかるので、初日はこれがメイン。終わるまで再起動を何回かします。</div>
+        </div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-key="c2">
+        <div>
+          <div class="t">Google Chrome を入れる</div>
+          <div class="d">最初から入っている Edge で「Chrome」と検索してインストール。AIツールは Chrome が一番相性がいいです。</div>
+        </div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-key="c3">
+        <div>
+          <div class="t">Google アカウントを作る（おうちの人と一緒に）</div>
+          <div class="d">AIツールやいろんなサービスの入り口になる、いちばん大事なアカウント。パスワードは紙にメモして大切に保管。</div>
+        </div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-key="c4">
+        <div>
+          <div class="t">日本語 ⇔ 英語の切り替えに慣れる</div>
+          <div class="d">キーボード左上の「半角/全角」キーで切り替え。AIと英語で話すとき必須のワザ。</div>
+        </div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" data-key="c5">
+        <div>
+          <div class="t">セキュリティソフトは何も買わない・入れない</div>
+          <div class="d">Windows に最初から入っている「Windows セキュリティ」で十分。「ウイルスに感染しました！」と出る広告は全部ウソなので閉じる。</div>
+        </div>
+      </label>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num c-green">2</div>
+      <div>
+        <h2>AIを使えるようにする</h2>
+        <div class="sub">おすすめ順。アカウント作りはおうちの人と一緒に</div>
+      </div>
+    </div>
+
+    <div class="card tool-card best">
+      <div class="tool-head">
+        <span class="name">Microsoft Copilot</span>
+        <span class="badge b-green">まずコレ</span>
+        <span class="badge b-gray">無料</span>
+      </div>
+      <p>Windows に最初から入っているAI。タスクバーの Copilot ボタン（または Copilot キー）を押すだけですぐ話せる。新しいアカウント不要でいちばん簡単。</p>
+    </div>
+
+    <div class="card tool-card good">
+      <div class="tool-head">
+        <span class="name">ChatGPT</span>
+        <span class="badge b-blue">慣れたら</span>
+        <span class="badge b-gray">無料でOK</span>
+      </div>
+      <p>世界でいちばん使われているAI。chatgpt.com で Google アカウントでログイン。音声会話モードで英語のおしゃべり練習ができるのが最強。</p>
+      <div class="age">⚠️ 13歳以上・18歳未満は保護者の同意が必要（登録はおうちの人と）</div>
+    </div>
+
+    <div class="card tool-card good">
+      <div class="tool-head">
+        <span class="name">Gemini</span>
+        <span class="badge b-blue">Google派なら</span>
+        <span class="badge b-gray">無料</span>
+      </div>
+      <p>Google のAI。gemini.google.com で Google アカウントがあればすぐ使える。Copilot・ChatGPT と答えを比べてみるのも面白い。</p>
+      <div class="age">⚠️ 13歳以上（ファミリーリンク管理下でも利用可）</div>
+    </div>
+
+    <div class="card tool-card wait">
+      <div class="tool-head">
+        <span class="name">Claude</span>
+        <span class="badge b-gray">18歳になったら</span>
+      </div>
+      <p>ユウキ先生が毎日使っているAI。ただし18歳以上限定なので、今は先生のレッスンで一緒に体験しよう。</p>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num c-purple">3</div>
+      <div>
+        <h2>AIでできる英語練習メニュー</h2>
+        <div class="sub">下の文をコピーしてAIに貼るだけで始まる</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="prompt-box">
+        <div class="label">🗣️ メニュー① 英会話の練習相手になってもらう</div>
+        <div class="text" id="p1">あなたは英会話の先生です。かんたんな英語で私と会話してください。私が間違えたら、そのたびに日本語でやさしく教えてください。まずあなたから話しかけてください。</div>
+        <button class="copy-btn" data-target="p1">コピーする</button>
+      </div>
+      <div class="prompt-box">
+        <div class="label">✏️ メニュー② 書いた英文を直してもらう</div>
+        <div class="text" id="p2">次の英文を正しく直して、どこをどう間違えたか日本語で説明してください：（ここに自分の英文を書く）</div>
+        <button class="copy-btn" data-target="p2">コピーする</button>
+      </div>
+      <div class="prompt-box">
+        <div class="label">🎯 メニュー③ 単語クイズを出してもらう</div>
+        <div class="text" id="p3">英単語のクイズを10問出してください。1問ずつ出して、私が答えたら正解かどうか教えてください。全部終わったら点数をつけてください。</div>
+        <button class="copy-btn" data-target="p3">コピーする</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num c-teal">4</div>
+      <div>
+        <h2>タイピングを鍛える</h2>
+        <div class="sub">AIを使いこなす人は、みんなタイピングが速い</div>
+      </div>
+    </div>
+    <a class="site-link" href="https://sushida.net/" target="_blank">
+      <div class="n">寿司打（すしだ）</div>
+      <div class="d">流れる寿司を食べながらタイピング練習。ゲームで一番人気</div>
+    </a>
+    <a class="site-link" href="https://www.e-typing.ne.jp/" target="_blank">
+      <div class="n">e-typing</div>
+      <div class="d">自分のレベルが点数でわかる定番サイト。腕試しに</div>
+    </a>
+    <div class="card" style="font-size:14px; color:#4a5a6a;">
+      💡 目安：<b>1日5分</b>でOK。1か月続けると、AIとのやりとりが目に見えて速くなる。
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num c-red">5</div>
+      <div>
+        <h2>安全ルール 5か条</h2>
+        <div class="sub">これだけは絶対に守る</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="rule"><span class="icon">🙅</span><div><div class="t">① 名前・住所・学校名をAIやネットに書かない</div><div class="d">AIとの会話でも、本名や住んでいる場所は言わなくていい。</div></div></div>
+      <div class="rule"><span class="icon">💳</span><div><div class="t">② お金がかかること・アカウント作りは、おうちの人と一緒に</div><div class="d">「無料」と書いてあっても、途中で課金に変わるものがある。</div></div></div>
+      <div class="rule"><span class="icon">📦</span><div><div class="t">③ 知らないソフトをダウンロードしない</div><div class="d">「PCが速くなる」「無料ゲーム」系は特に注意。入れる前に必ず相談。</div></div></div>
+      <div class="rule"><span class="icon">🤔</span><div><div class="t">④ AIの答えは間違うことがある</div><div class="d">宿題の丸写しはしない。「本当かな？」と自分で確かめるクセが、AIがうまい人への近道。</div></div></div>
+      <div class="rule"><span class="icon">🆘</span><div><div class="t">⑤ 変な画面が出たら、押さずに閉じて相談</div><div class="d">あわてて「OK」を押さない。閉じてから、おうちの人かユウキ先生に聞く。</div></div></div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num c-orange">6</div>
+      <div>
+        <h2>買い足すもの・買わなくていいもの</h2>
+        <div class="sub">必要なのは実はこれだけ</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="buy-item"><span class="icon">🎧</span><div><div class="t">マイク付きヘッドセット <span class="price">¥1,500〜3,000</span></div><div class="d">AIとの音声英会話・オンラインレッスンに必須。例：ロジクール H111 など。100均のものは音が悪いので避ける。</div></div></div>
+      <div class="buy-item"><span class="icon">🖱️</span><div><div class="t">マウス（ノートPCの場合） <span class="price">¥1,000〜</span></div><div class="d">タッチパッドだけより断然ラク。ワイヤレスの安いもので十分。</div></div></div>
+    </div>
+    <div class="card no-buy">
+      <div class="buy-item"><span class="icon">❌</span><div><div class="t">ウイルス対策ソフト → 買わない</div><div class="d">Windows 標準ので十分。お店ですすめられても不要。</div></div></div>
+      <div class="buy-item"><span class="icon">❌</span><div><div class="t">Microsoft Office → 買わない</div><div class="d">Google ドキュメント（無料）で作文もレポートも書ける。</div></div></div>
+      <div class="buy-item"><span class="icon">❌</span><div><div class="t">有料のタイピング教材 → 買わない</div><div class="d">上の無料サイトで十分うまくなる。</div></div></div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    <div class="big">🎉 全部できたら、もうAI使いの仲間入り！</div>
+    <div class="small">わからないことがあったら、レッスンのときにユウキ先生に聞いてね。</div>
+  </div>
+
+</div>
+
+<script>
+  // チェックリストの保存
+  document.querySelectorAll('.check-item input').forEach(cb => {
+    const key = 'sota-pc-' + cb.dataset.key;
+    if (localStorage.getItem(key) === '1') {
+      cb.checked = true;
+      cb.closest('.check-item').classList.add('done');
+    }
+    cb.addEventListener('change', () => {
+      localStorage.setItem(key, cb.checked ? '1' : '0');
+      cb.closest('.check-item').classList.toggle('done', cb.checked);
+    });
+  });
+  // プロンプトのコピー
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById(btn.dataset.target).textContent).then(() => {
+        btn.textContent = '✅ コピーした！';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'コピーする'; btn.classList.remove('copied'); }, 2000);
+      });
+    });
+  });
+</script>
+</body>
+</html>
